@@ -54,3 +54,11 @@ export const updateExecution = (executionId, executionData) => {
 export const addExecution = (executionData) => {
   return axios.post(`${API_BASE_URL}/agentexecutions/add`, executionData);
 };
+
+export const getMediaStatus = () => {
+  return axios.get(`${API_BASE_URL}/media/status`);
+};
+
+export const updateMediaStatus = (statusData) => {
+  return axios.put(`${API_BASE_URL}/media/status`, statusData);
+};

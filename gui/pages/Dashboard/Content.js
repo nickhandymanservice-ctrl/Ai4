@@ -5,6 +5,7 @@ import AgentCreate from '../Content/Agents/AgentCreate';
 import Tools from '../Content/Tools/Tools';
 import ToolCreate from '../Content/Tools/ToolCreate';
 import Settings from "./Settings/Settings";
+import Media from '../Content/Media/Media';
 import styles from './Dashboard.module.css';
 import Image from "next/image";
 import { EventBus } from "@/utils/eventBus";
@@ -93,8 +94,13 @@ export default function Content({selectedView, selectedProjectId, userName}) {
       <div className={styles.item_list} style={selectedView === '' ? {width:'0vw'} : {width:'13vw'}}>
         {selectedView === 'agents' && <Agents sendAgentData={addTab} agents={agents}/>}
         {selectedView === 'tools' && <Tools sendToolData={addTab} tools={tools} userName={userName}/>}
+        {selectedView === 'media' && <div style={{padding:'10px',color:'white',fontSize:'13px'}}>Camera & Microphone</div>}
       </div>
-      {tabs.length <= 0 ? <div className={styles.main_workspace} style={selectedView === '' ? {width:'93.5vw',paddingLeft:'10px'} : {width:'80.5vw'}}>
+      {selectedView === 'media' ? <div className={styles.main_workspace} style={{width:'80.5vw'}}>
+        <div style={{height:'100%',backgroundColor:'#2F2C40',borderRadius:'8px',overflow:'auto'}}>
+          <Media />
+        </div>
+      </div> : tabs.length <= 0 ? <div className={styles.main_workspace} style={selectedView === '' ? {width:'93.5vw',paddingLeft:'10px'} : {width:'80.5vw'}}>
         <div className={styles.empty_state}>
           <div>
             <div><Image width={264} height={144} src="/images/watermark.png" alt="empty-state"/></div>

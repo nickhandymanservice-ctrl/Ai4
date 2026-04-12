@@ -22,6 +22,7 @@ from superagi.controllers.agent_config import router as agent_config_router
 from superagi.controllers.agent_execution import router as agent_execution_router
 from superagi.controllers.agent_execution_feed import router as agent_execution_feed_router
 from superagi.controllers.tool import router as tool_router
+from superagi.controllers.media import router as media_router
 from fastapi.middleware.cors import CORSMiddleware
 from superagi.models.tool import Tool
 
@@ -79,6 +80,7 @@ app.include_router(agent_router, prefix="/agents")
 app.include_router(agent_config_router, prefix="/agentconfigs")
 app.include_router(agent_execution_router, prefix="/agentexecutions")
 app.include_router(agent_execution_feed_router, prefix="/agentexecutionfeeds")
+app.include_router(media_router, prefix="/media")
 
 
 # in production you can use Settings management

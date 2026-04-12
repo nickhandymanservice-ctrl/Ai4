@@ -26,6 +26,17 @@ export default function SideBar({onSelectEvent}) {
           <div>Tools</div>
         </div>
       </div>
+      <div className={styles.selection_section}>
+        <div onClick={() => handleClick(sectionSelected !== 'media' ? 'media' : '')} className={`${styles.section} ${sectionSelected === 'media' ? styles.selected : ''}`}>
+          <div className={styles.button_icon}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M23 7l-7 5 7 5V7z"/>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+            </svg>
+          </div>
+          <div>Media</div>
+        </div>
+      </div>
       {/*<div className={styles.selection_section}>*/}
       {/*  <div onClick={() => handleClick(sectionSelected !== 'agent_cluster' ? 'agent_cluster' : '')} className={`${styles.section} ${sectionSelected === 'agent_cluster' ? styles.selected : ''}`}>*/}
       {/*    <div className={styles.button_icon}><Image width={17} height={17} src="/images/agent_cluster_light.png" alt="agent-cluster-icon"/></div>*/}
